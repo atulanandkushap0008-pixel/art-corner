@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gannu Art Gallery | Premium Luxury Art Portfolio & Gallery Store</title>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Welcome to Gannu Art Gallery. Discover and acquire timeless premium artworks, curated masterpieces, and luxury bespoke paintings designed to turn your imagination into timeless art.">
+    <meta name="keywords" content="luxury art, fine art portfolio, buy art online, modern painting, gannu art gallery, abstract art, premium canvas, art collector">
+    <meta name="author" content="Gannu Art Gallery">
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Link to premium styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Screen Overlay for Dark Mode Transitions & Backdrop Blurring -->
+    <div class="theme-overlay"></div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo-link" onclick="navigateTo('home', event)">
+                <div class="logo">
+                    <span class="logo-gold">GANNU</span>
+                    <span class="logo-sub">ART GALLERY</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Navigation Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" onclick="navigateTo('home', event)">Home</a>
+                <a href="#gallery" class="nav-link" onclick="navigateTo('gallery', event)">Gallery</a>
+                <a href="#shop" class="nav-link" onclick="navigateTo('shop', event)">Shop</a>
+                <a href="#about" class="nav-link" onclick="navigateTo('about', event)">About</a>
+                <a href="#contact" class="nav-link" onclick="navigateTo('contact', event)">Contact</a>
+            </nav>
+
+            <!-- Actions Controls (Theme, Wishlist, Cart, Mobile Toggle) -->
+            <div class="nav-actions">
+                <!-- Theme Toggle Button -->
+                <button class="action-btn" id="theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-regular fa-sun" id="theme-icon-light"></i>
+                    <i class="fa-regular fa-moon" id="theme-icon-dark" style="display: none;"></i>
+                </button>
+                
+                <!-- Wishlist Trigger -->
+                <button class="action-btn" id="wishlist-trigger" aria-label="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlist-count">0</span>
+                </button>
+
+                <!-- Shopping Cart Trigger -->
+                <button class="action-btn cart-trigger-btn" id="cart-trigger" aria-label="Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="action-btn hamburger-menu" id="hamburger-menu" aria-label="Toggle Mobile Menu">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-drawer-overlay" id="mobile-overlay"></div>
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header">
+            <div class="logo">
+                <span class="logo-gold">GANNU</span>
+                <span class="logo-sub">ART GALLERY</span>
+            </div>
+            <button class="action-btn close-drawer" id="close-mobile-drawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="#home" class="mobile-link active" onclick="navigateTo('home', event)">Home</a>
+            <a href="#gallery" class="mobile-link" onclick="navigateTo('gallery', event)">Gallery</a>
+            <a href="#shop" class="mobile-link" onclick="navigateTo('shop', event)">Shop</a>
+            <a href="#about" class="mobile-link" onclick="navigateTo('about', event)">About</a>
+            <a href="#contact" class="mobile-link" onclick="navigateTo('contact', event)">Contact</a>
+        </nav>
+        <div class="drawer-footer">
+            <p>Connect with the studio</p>
+            <div class="social-icons">
+                <a href="https://instagram.com" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://pinterest.com" target="_blank" rel="noopener"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="https://behance.net" target="_blank" rel="noopener"><i class="fa-brands fa-behance"></i></a>
+                <a href="https://wa.me/911234567890" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN PAGE WRAPPER -->
+    <main class="main-wrapper">
+        
+        <!-- SECTION: HOME -->
+        <section id="home" class="page-section active">
+            <!-- Cinematic Hero Section -->
+            <div class="hero-section" id="hero-banner">
+                <div class="hero-background-shim"></div>
+                <div class="hero-content">
+                    <span class="hero-subtitle scroll-reveal">CURATED LUXURY FINE ART</span>
+                    <h1 class="hero-title scroll-reveal">Gannu Art Gallery</h1>
+                    <p class="hero-tagline scroll-reveal">Turning imagination into timeless art.</p>
+                    <div class="hero-ctas scroll-reveal">
+                        <a href="#gallery" class="btn btn-primary" onclick="navigateTo('gallery', event)">
+                            <span>Explore Gallery</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </a>
+                        <a href="#shop" class="btn btn-secondary" onclick="navigateTo('shop', event)">
+                            <span>Buy Artwork</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-scroller">
+                    <span class="scroll-text">SCROLL TO EXPLORE</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+
+            <!-- About Artist Teaser Section -->
+            <section class="home-section artist-teaser">
+                <div class="container grid-two-cols">
+                    <div class="teaser-image-wrapper scroll-reveal">
+                        <div class="frame-border">
+                            <img src="assets/artist_profile.png" alt="Gannu - The Artist" class="teaser-artist-img" onerror="this.src='https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=600'">
+                        </div>
+                    </div>
+                    <div class="teaser-text-content scroll-reveal">
+                        <span class="section-badge">THE ARTIST BEHIND THE BRUSH</span>
+                        <h2 class="section-title">A Vision of Elegance</h2>
+                        <p class="teaser-bio">
+                            Deeply inspired by the sublime complexities of organic structures, textured light, and classical aesthetics, 
+                            <strong>Gannu</strong> merges luxury materials like gold-leaf finishes with contemporary abstract concepts.
+                        </p>
+                        <p class="teaser-style">
+                            Every piece created in the studio is a result of meticulous craftsmanship, designed to bring soul, conversation, and a premium atmosphere into luxury modern spaces, luxury hotels, and private collector galleries globally.
+                        </p>
+                        
+                        <div class="artist-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">12+</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">250+</span>
+                                <span class="stat-label">Artworks Sold</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">15+</span>
+                                <span class="stat-label">Global Exhibits</span>
+                            </div>
+                        </div>
+
+                        <div class="artist-signature">
+                            <span class="sig-text">Gannu</span>
+                            <a href="#about" class="btn btn-text" onclick="navigateTo('about', event)">
+                                <span>Read Full Journey</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Artwork Section -->
+            <section class="home-section featured-showcase">
+                <div class="container">
+                    <div class="section-header scroll-reveal">
+                        <div>
+                            <span class="section-badge">COLLECTORS' FAVORITES</span>
+                            <h2 class="section-title">Featured Masterpieces</h2>
+                        </div>
+                        <a href="#gallery" class="btn btn-secondary" onclick="navigateTo('gallery', event)">View Entire Gallery</a>
+                    </div>
+                    
+                    <div class="featured-grid scroll-reveal" id="featured-artworks-container">
+                        <!-- Dynamic Featured Artworks Loaded Here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Slider Section -->
+            <section class="home-section testimonials-section">
+                <div class="container">
+                    <div class="section-header text-center scroll-reveal">
+                        <span class="section-badge">COLLECTOR VOICE</span>
+                        <h2 class="section-title">Acclaim from Patrons</h2>
+                    </div>
+
+                    <div class="testimonials-slider-wrapper scroll-reveal">
+                        <div class="testimonials-slider" id="testimonials-slider">
+                            <!-- Card 1 -->
+                            <div class="testimonial-card active">
+                                <div class="testimonial-rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <blockquote class="testimonial-quote">
+                                    "Acquiring 'Ethereal Harmony' was a revelation. The gold-leaf detail catches the morning light in ways that transform our living space entirely. A masterclass in luxury textures."
+                                </blockquote>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <cite class="author-name">Alexander Vance</cite>
+                                        <span class="author-title">Private Art Collector, Switzerland</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <blockquote class="testimonial-quote">
+                                    "Gannu Art Gallery offers more than just buying paintings—it’s a premium experience. The customer service, packaging, and the sheer cinematic impact of the sculpture are flawless."
+                                </blockquote>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <cite class="author-name">Helena Rostova</cite>
+                                        <span class="author-title">Interior Architect, Milan</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 3 -->
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <blockquote class="testimonial-quote">
+                                    "The monochromatic canvases fit beautifully with high-end architecture projects. Gannu’s technique creates an immersive environment that is hard to achieve with digital or printed work."
+                                </blockquote>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <cite class="author-name">Julian Kincaid</cite>
+                                        <span class="author-title">Director, Kincaid & Partners</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="slider-controls">
+                            <button class="slider-btn prev" id="testimonial-prev" aria-label="Previous Testimonial"><i class="fa-solid fa-arrow-left"></i></button>
+                            <div class="slider-dots" id="testimonial-dots">
+                                <span class="dot active"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                            <button class="slider-btn next" id="testimonial-next" aria-label="Next Testimonial"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- SECTION: GALLERY & SHOP -->
+        <!-- We integrate Gallery and Shop dynamically to display an immersive gallery interface -->
+        <section id="gallery" class="page-section">
+            <div class="container page-header">
+                <span class="section-badge">IMMERSIVE COLLECTION</span>
+                <h1 class="page-title">Curated Gallery</h1>
+                <p class="page-subtitle">A sensory exhibition of premium, textured luxury paintings and bespoke sculptures.</p>
+            </div>
+
+            <!-- Interactive Search & Filtering System -->
+            <div class="container filters-container">
+                <div class="search-bar-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="gallery-search" placeholder="Search by title, medium, keyword...">
+                    <button class="search-clear-btn" id="search-clear"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="filter-categories" id="filter-buttons">
+                    <button class="filter-btn active" data-category="all">All Creations</button>
+                    <button class="filter-btn" data-category="paintings">Paintings</button>
+                    <button class="filter-btn" data-category="sculptures">Sculptures</button>
+                    <button class="filter-btn" data-category="abstract">Abstract</button>
+                    <button class="filter-btn" data-category="minimalism">Minimalism</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="container gallery-grid-wrapper">
+                <div class="gallery-grid" id="gallery-artworks-grid">
+                    <!-- Artworks dynamically injected here -->
+                </div>
+                <div class="no-results" id="no-results-msg" style="display: none;">
+                    <i class="fa-regular fa-face-frown-open"></i>
+                    <p>No artworks match your search criteria. Try selecting another filter or adjusting your search.</p>
+                    <button class="btn btn-secondary" onclick="resetFilters()">Clear Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: SHOP -->
+        <section id="shop" class="page-section">
+            <div class="container page-header">
+                <span class="section-badge">ART ACQUISITION</span>
+                <h1 class="page-title">Acquire Timeless Art</h1>
+                <p class="page-subtitle">Secure, fully insured global white-glove shipping on every original purchase.</p>
+            </div>
+
+            <!-- Shop Features (Trust Badges) -->
+            <div class="container shop-features">
+                <div class="feature-badge">
+                    <i class="fa-solid fa-certificate"></i>
+                    <div>
+                        <h4>Certificate of Authenticity</h4>
+                        <p>Signed original artwork documents.</p>
+                    </div>
+                </div>
+                <div class="feature-badge">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <div>
+                        <h4>Insured White-Glove Shipping</h4>
+                        <p>Protected in wooden museum crates.</p>
+                    </div>
+                </div>
+                <div class="feature-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <h4>Secured Checkout</h4>
+                        <p>Fully encrypted transactions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shop Catalog Section -->
+            <div class="container">
+                <div class="shop-grid-actions">
+                    <span id="shop-items-count">6 Artworks Available</span>
+                    <div class="sort-wrapper">
+                        <label for="shop-sort">Sort By:</label>
+                        <select id="shop-sort" class="premium-select">
+                            <option value="default">Curated Showcase</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="title">Alphabetical (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="gallery-grid" id="shop-artworks-grid">
+                    <!-- Shop cards dynamically injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: ABOUT -->
+        <section id="about" class="page-section">
+            <!-- Artist Bio Section -->
+            <div class="container page-header">
+                <span class="section-badge">OUR PHILOSOPHY</span>
+                <h1 class="page-title">The Mind Behind The Canvas</h1>
+            </div>
+
+            <div class="container grid-two-cols about-details">
+                <div class="about-portrait-wrapper">
+                    <div class="frame-border glass-panel">
+                        <img src="assets/artist_profile.png" alt="Artist portrait in studio" class="about-artist-img" onerror="this.src='https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=600'">
+                    </div>
+                </div>
+                <div class="about-narrative">
+                    <h2 class="about-section-heading">Gannu</h2>
+                    <p class="about-intro">
+                        "Art is not just decorative; it is the physical residue of pure consciousness frozen in physical form."
+                    </p>
+                    <p class="about-body">
+                        Born with an innate sensory attraction to organic forms and modern architectural structures, Gannu spent a decade exploring materials, mediums, and spatial dynamics. Drawing inspiration from brutalism, natural mineral formations, and ancient gold gilding techniques, Gannu's works form a bridge between raw texture and cinematic minimalism.
+                    </p>
+                    <p class="about-body">
+                        Using hand-carved modeling pastes, genuine gold-leaf overlays, and bespoke raw charcoal pigments, every painting invites patrons to touch and feel the contours of visual thoughts. Gannu's private studio works are held in elite personal residences, luxury corporate environments, and galleries across New York, London, Milan, and Tokyo.
+                    </p>
+                    
+                    <div class="social-box">
+                        <span class="social-box-title">Follow the artist's studio process:</span>
+                        <div class="social-icons">
+                            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                            <a href="https://behance.net" target="_blank" rel="noopener" class="social-icon-btn"><i class="fa-brands fa-behance"></i> Behance</a>
+                            <a href="https://pinterest.com" target="_blank" rel="noopener" class="social-icon-btn"><i class="fa-brands fa-pinterest-p"></i> Pinterest</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exhibition / Timeline Section -->
+            <div class="about-exhibitions container">
+                <span class="section-badge text-center" style="display: block; margin-bottom: 1rem;">CHRONICLES OF EXPRESSION</span>
+                <h3 class="timeline-title text-center">Selected Exhibitions</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2025</div>
+                        <div class="timeline-content">
+                            <h4>"Tactile Whispers" — Solo Show</h4>
+                            <p>Palazzo della Permanente, Milan, Italy</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2024</div>
+                        <div class="timeline-content">
+                            <h4>"The Gold Horizon" — Group Exhibition</h4>
+                            <p>Sotheby's Galleries, London, UK</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2023</div>
+                        <div class="timeline-content">
+                            <h4>"Obscurity & Radiance" — Featured Exhibition</h4>
+                            <p>MoMA Contemporary Annex, New York, USA</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2022</div>
+                        <div class="timeline-content">
+                            <h4>"Organic Structures" — Solo Debut</h4>
+                            <p>National Museum of Modern Art, Tokyo, Japan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: CONTACT -->
+        <section id="contact" class="page-section">
+            <div class="container page-header">
+                <span class="section-badge">STUDIO INQUIRIES</span>
+                <h1 class="page-title">Initiate a Commission</h1>
+                <p class="page-subtitle">For acquisitions, custom sizing, residential staging, or solo exhibition partnerships.</p>
+            </div>
+
+            <div class="container grid-two-cols contact-layout">
+                <!-- Contact Info Card -->
+                <div class="contact-info-panel glass-panel">
+                    <h2 class="info-title">The Studio</h2>
+                    <p class="info-description">Visiting is by appointment only to respect the focus of current works in development.</p>
+                    
+                    <ul class="contact-details-list">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <h5>Studio Location</h5>
+                                <p>Luxury Design District, Suite 101, New Delhi, India</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <h5>Acquisition Inquiries</h5>
+                                <p><a href="mailto:acquisitions@gannuart.com">acquisitions@gannuart.com</a></p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <h5>Direct Line</h5>
+                                <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="whatsapp-card">
+                        <div class="whatsapp-logo"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="whatsapp-info">
+                            <h5>Immediate Studio Chat</h5>
+                            <p>Connect directly via WhatsApp for swift portfolio queries.</p>
+                            <a href="https://wa.me/919876543210?text=Hello%20Gannu%20Art%20Gallery,%20I'm%20interested%20in%20acquiring%20an%20artwork." target="_blank" rel="noopener" class="btn btn-whatsapp">
+                                <span>Message on WhatsApp</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Panel -->
+                <div class="contact-form-panel glass-panel">
+                    <h3 class="form-title">Consultation Request</h3>
+                    <form id="contact-form">
+                        <div class="form-row grid-two-cols">
+                            <div class="form-group">
+                                <label for="form-name">Full Name *</label>
+                                <input type="text" id="form-name" required placeholder="e.g. Eleanor Vance">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-email">Email Address *</label>
+                                <input type="email" id="form-email" required placeholder="e.g. eleanor@vance.com">
+                            </div>
+                        </div>
+
+                        <div class="form-row grid-two-cols">
+                            <div class="form-group">
+                                <label for="form-phone">Phone Number</label>
+                                <input type="tel" id="form-phone" placeholder="e.g. +91 98765 43210">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-inquiry-type">Inquiry Type *</label>
+                                <select id="form-inquiry-type" required class="premium-select">
+                                    <option value="" disabled selected>Select option...</option>
+                                    <option value="original">Acquire Existing Original</option>
+                                    <option value="commission">Custom Commission Proposal</option>
+                                    <option value="exhibition">Exhibition / Gallery Representation</option>
+                                    <option value="collaboration">Interior Designer Collaboration</option>
+                                    <option value="other">Other Inquiry</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="form-message">Tell us about your space or request *</label>
+                            <textarea id="form-message" required rows="6" placeholder="Describe the room, preferred sizing, colors, or general requirements..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full-width">
+                            <span>Submit Request</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+
+                    <!-- Success / Error Feedback -->
+                    <div id="form-feedback-success" class="form-feedback success" style="display: none;">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <h4>Message Safely Transmitted</h4>
+                            <p>Thank you for initiating contact. A dedicated acquisitions consultant from Gannu Art Gallery will respond within 24 hours.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SLIDE-OUT SHOPPING CART DRAWER -->
+    <div class="cart-overlay-drawer" id="cart-drawer-overlay"></div>
+    <div class="cart-drawer-container" id="cart-drawer-panel">
+        <div class="cart-drawer-header">
+            <h3>Acquisitions Bag</h3>
+            <button class="action-btn close-cart" id="close-cart-btn" aria-label="Close Bag"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <!-- Cart Contents -->
+        <div class="cart-items-container" id="cart-items-wrapper">
+            <!-- Dynamic Cart Items Rendered Here -->
+            <div class="empty-cart-state" id="empty-cart-state">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <p>Your acquisition bag is currently empty.</p>
+                <button class="btn btn-secondary" onclick="navigateTo('shop')">Explore Shop</button>
+            </div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="cart-drawer-footer" id="cart-footer-panel" style="display: none;">
+            <div class="price-row">
+                <span>Estimated Subtotal:</span>
+                <span class="subtotal-amount" id="cart-subtotal">$0.00</span>
+            </div>
+            <p class="shipping-disclaimer">Inclusive of bespoke crating, museum transport, and full transit insurance.</p>
+            <button class="btn btn-primary btn-full-width" id="checkout-btn">
+                <span>Secure Checkout</span>
+                <i class="fa-solid fa-lock"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- WISH LIST PANEL (SLIDE DRAWER style for consistency) -->
+    <div class="cart-overlay-drawer" id="wishlist-overlay"></div>
+    <div class="cart-drawer-container" id="wishlist-panel">
+        <div class="cart-drawer-header">
+            <h3>Saved Creations</h3>
+            <button class="action-btn close-cart" id="close-wishlist-btn" aria-label="Close Wishlist"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items-container" id="wishlist-items-wrapper">
+            <!-- Dynamic Wishlist Items -->
+            <div class="empty-cart-state" id="empty-wishlist-state">
+                <i class="fa-regular fa-heart"></i>
+                <p>No masterpieces saved yet.</p>
+                <button class="btn btn-secondary" onclick="navigateTo('gallery')">Browse Collection</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAILED ARTWORK MODAL -->
+    <div class="modal-overlay" id="detail-modal-overlay"></div>
+    <div class="modal-container glass-panel" id="detail-modal">
+        <button class="action-btn modal-close-btn" id="close-modal-btn" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+        
+        <div class="modal-body-grid" id="modal-content-details">
+            <!-- Dynamically Loaded Artwork Details -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <!-- Column 1: Brand -->
+            <div class="footer-col brand-col">
+                <div class="logo">
+                    <span class="logo-gold">GANNU</span>
+                    <span class="logo-sub">ART GALLERY</span>
+                </div>
+                <p class="footer-tagline">Turning imagination into timeless art.</p>
+                <div class="social-icons">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="https://behance.net" target="_blank" rel="noopener" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+                    <a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Column 2: Navigation Links -->
+            <div class="footer-col links-col">
+                <h4>Exhibitions</h4>
+                <ul class="footer-links">
+                    <li><a href="#home" onclick="navigateTo('home', event)">Home Portfolio</a></li>
+                    <li><a href="#gallery" onclick="navigateTo('gallery', event)">Curated Gallery</a></li>
+                    <li><a href="#shop" onclick="navigateTo('shop', event)">Art Shop</a></li>
+                    <li><a href="#about" onclick="navigateTo('about', event)">Artist Biography</a></li>
+                    <li><a href="#contact" onclick="navigateTo('contact', event)">Studio Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Collector Services -->
+            <div class="footer-col links-col">
+                <h4>Patron Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#contact" onclick="navigateTo('contact', event)">Private Commissions</a></li>
+                    <li><a href="#shop" onclick="navigateTo('shop', event)">Crating & Shipping</a></li>
+                    <li><a href="#contact" onclick="navigateTo('contact', event)">Art Consultation</a></li>
+                    <li><a href="#contact" onclick="navigateTo('contact', event)">Corporate Staging</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Newsletter -->
+            <div class="footer-col newsletter-col">
+                <h4>Private Catalogue Access</h4>
+                <p>Subscribe to receive preview invitations for upcoming exhibitions and exclusive access to unreleased originals.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Acquiring email address..." required id="newsletter-email">
+                    <button type="submit" class="btn btn-primary" aria-label="Subscribe">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+                <span class="newsletter-success" id="newsletter-success-msg" style="display: none;">Successfully subscribed to Private Previews.</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p class="copyright">&copy; 2026 Gannu Art Gallery. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Acquisition</a>
+                    <a href="#">Secure Certifications</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script connection -->
+    <script src="app.js"></script>
+</body>
+</html>

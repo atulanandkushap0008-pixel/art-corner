@@ -1,0 +1,17 @@
+{
+  "name": "gannu-art-gallery",
+  "version": "1.0.0",
+  "description": "Premium Luxury Art Portfolio & Gallery Store",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 3000"
+  },
+  "keywords": [
+    "luxury",
+    "art",
+    "gallery",
+    "portfolio"
+  ],
+  "author": "Gannu Art Gallery",
+  "license": "ISC"
+}
